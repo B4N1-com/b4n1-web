@@ -4,6 +4,8 @@
 
 # 🌐 B4n1Web — Agentic Browser Engine
 
+[English](README.md) · [Español](i18n/README.es.md) · [Deutsch](i18n/README.de.md) · [Français](i18n/README.fr.md) · [Italiano](i18n/README.it.md) · [Português (BR)](i18n/README.pt-BR.md) · [Русский](i18n/README.ru.md) · [العربية](i18n/README.ar.md) · [हिन्दी](i18n/README.hi.md) · [日本語](i18n/README.ja.md) · [한국어](i18n/README.ko.md) · [中文](i18n/README.zh-CN.md)
+
 **Ultra-lightweight headless browser for AI agents.**
 
 [![License](https://img.shields.io/badge/license-BUSL--1.1-blue.svg)](LICENSE)
@@ -16,7 +18,9 @@
 [![NuGet downloads](https://img.shields.io/nuget/dt/B4n1Web.svg)](https://www.nuget.org/packages/B4n1Web)
 [![RubyGems](https://img.shields.io/gem/v/b4n1-web.svg)](https://rubygems.org/gems/b4n1-web)
 [![Packagist](https://img.shields.io/packagist/v/b4n1/b4n1-web.svg)](https://packagist.org/packages/b4n1/b4n1-web)
-[![Go Reference](https://pkg.go.dev/badge/github.com/b4n1-com/b4n1-web/sdks/go.svg)](https://pkg.go.dev/github.com/b4n1-com/b4n1-web/sdks/go)
+[![Go Reference](https://pkg.go.dev/badge/github.com/B4N1-com/b4n1-web/sdks/go.svg)](https://pkg.go.dev/github.com/B4N1-com/b4n1-web/sdks/go)
+
+> **📖 Full manual — [b4n1-com.github.io/b4n1-web](https://b4n1-com.github.io/b4n1-web/)**
 
 Single self-contained binary · 7 language SDKs · 35 MCP tools.
 Navigate URLs, extract structured content (markdown, links, screenshots), and build autonomous agent workflows.
@@ -49,7 +53,7 @@ Navigate URLs, extract structured content (markdown, links, screenshots), and bu
 Windows ARM64 has no local SDK on the build host, so it is not shipped
 (`win-arm64` would need a real Windows ARM toolchain, not a cross guess).
 
-## Quick Start
+## Install
 
 ```bash
 # Install the binary
@@ -63,6 +67,8 @@ gem install b4n1-web
 composer require b4n1/b4n1-web
 go get github.com/B4N1-com/b4n1-web/sdks/go
 ```
+
+## Quick Start
 
 ```python
 from b4n1web import AgentBrowser
@@ -163,3 +169,4 @@ file transfer, cookies/frames) are their own parity tasks.
   - **Mandatory Enterprise B2B License**: Required for government agencies, public bidding projects, and enterprises with gross annual revenue **>= $100,000 USD**.
 
 For Enterprise B2B licensing inquiries, visit https://b4n1.com/licensing or email `b4n1@b4n1.com`.
+
