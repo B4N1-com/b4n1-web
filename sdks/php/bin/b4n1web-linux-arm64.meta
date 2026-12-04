@@ -1,0 +1,11 @@
+{
+  "crate": "b4n1-web",
+  "version": "0.16.5",
+  "platform": "linux-arm64",
+  "triple": "aarch64-unknown-linux-musl",
+  "sha256": "b8e6e18061ad921f1d7b313f622933f75e49ea90c43f0b0e66e6b601abeaf24a",
+  "source_commit": "af292eaa29101f51450ae54070f58bbe96301f00",
+  "build_host": "vmi1309519-x86_64",
+  "built_at": "2026-12-03T14:38:17+01:00",
+  "builder": "sdks/scripts/build-platform.sh"
+}

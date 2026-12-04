@@ -13,7 +13,7 @@
 <dependency>
     <groupId>com.b4n1</groupId>
     <artifactId>b4n1-web</artifactId>
-    <version>0.16.4</version>
+    <version>0.16.5</version>
 </dependency>
 ```
 
@@ -67,7 +67,7 @@ SecurityCheckResult result = shield.isUrlSafe("https://evil.com");
 
 ## Version
 
-SDK: **0.16.4** | Binary: **0.16.4** (bundled)
+SDK: **0.16.5** | Binary: **0.16.5** (bundled)
 
 ## Links
 

@@ -23,7 +23,7 @@ import java.util.stream.Collectors;
  * }</pre>
  */
 public class AgentBrowser implements AutoCloseable {
-    private static final String SDK_VERSION = "0.16.3";
+    private static final String SDK_VERSION = "0.16.5";
     private final BrowserOptions options;
     private final String binaryPath;
 
@@ -33,6 +33,17 @@ public class AgentBrowser implements AutoCloseable {
 
     public AgentBrowser(BrowserOptions options) {
         this.options = Objects.requireNonNull(options, "options cannot be null");
+
+        String configured = options.getBinaryPath();
+        if (configured != null && !configured.isEmpty()) {
+            File explicit = new File(configured);
+            if (!explicit.isFile() || !explicit.canExecute()) {
+                throw new IllegalArgumentException(
+                        "configured B4N1Web binary is not an executable file: " + configured);
+            }
+            this.binaryPath = configured;
+            return;
+        }
 
         String path = findBinary();
         if (path == null || path.isEmpty()) {
@@ -243,7 +254,23 @@ public class AgentBrowser implements AutoCloseable {
         return result;
     }
 
+    /**
+     * Resolve the engine: an explicit B4N1WEB_BIN_PATH, the binary bundled in
+     * the jar, the conventional install locations, then PATH. The environment
+     * variable is an override, so a value that is not executable fails loud
+     * instead of silently running some other copy.
+     */
     private String findBinary() {
+        String env = System.getenv("B4N1WEB_BIN_PATH");
+        if (env != null && !env.isEmpty()) {
+            File explicit = new File(env);
+            if (!explicit.isFile() || !explicit.canExecute()) {
+                throw new IllegalStateException(
+                        "B4N1WEB_BIN_PATH is set but is not an executable file: " + env);
+            }
+            return env;
+        }
+
         try {
             String resourcePath = getPlatformResourcePath();
             if (resourcePath != null) {
@@ -269,6 +296,26 @@ public class AgentBrowser implements AutoCloseable {
             File f = new File(path);
             if (f.exists() && f.canExecute()) {
                 return path;
+            }
+        }
+        return searchPath();
+    }
+
+    /** Last resort: the engine on PATH, the way every other SDK finds it. */
+    private static String searchPath() {
+        String executable = System.getProperty("os.name").toLowerCase(Locale.ROOT).contains("windows")
+                ? "b4n1web.exe" : "b4n1web";
+        String path = System.getenv("PATH");
+        if (path == null) {
+            return null;
+        }
+        for (String dir : path.split(File.pathSeparator)) {
+            if (dir.isEmpty()) {
+                continue;
+            }
+            File candidate = new File(dir, executable);
+            if (candidate.isFile() && candidate.canExecute()) {
+                return candidate.getAbsolutePath();
             }
         }
         return null;
@@ -329,30 +376,22 @@ public class AgentBrowser implements AutoCloseable {
      * Get B4n1Web binary version.
      */
     public static String getVersion() {
-        String[] paths = {
-            "/usr/local/bin/b4n1web",
-            "/usr/bin/b4n1web",
-            System.getProperty("user.home") + "/.local/bin/b4n1web",
-            System.getProperty("user.home") + "/.b4n1web/bin/b4n1web"
-        };
-
-        for (String path : paths) {
-            File f = new File(path);
-            if (f.exists() && f.canExecute()) {
-                try {
-                    Process pb = new ProcessBuilder(path, "--version").start();
-                    String version = new BufferedReader(new InputStreamReader(pb.getInputStream()))
-                            .lines()
-                            .collect(Collectors.joining("\n"));
-                    pb.waitFor(5, java.util.concurrent.TimeUnit.SECONDS);
-                    String trimmed = version.trim();
-                    String[] parts = trimmed.split(" ");
-                    return parts.length >= 2 ? parts[parts.length - 1] : trimmed;
-                } catch (Exception e) {
-                }
-            }
+        String path = new AgentBrowser(new BrowserOptions()).binaryPath;
+        if (path == null) {
+            return "unknown";
         }
-        return "unknown";
+        try {
+            Process pb = new ProcessBuilder(path, "--version").start();
+            String version = new BufferedReader(new InputStreamReader(pb.getInputStream()))
+                    .lines()
+                    .collect(Collectors.joining("\n"));
+            pb.waitFor(5, java.util.concurrent.TimeUnit.SECONDS);
+            String trimmed = version.trim();
+            String[] parts = trimmed.split(" ");
+            return parts.length >= 2 ? parts[parts.length - 1] : trimmed;
+        } catch (Exception e) {
+            return "unknown";
+        }
     }
 
     @Override

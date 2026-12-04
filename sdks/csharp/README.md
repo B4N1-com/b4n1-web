@@ -75,7 +75,7 @@ var result = shield.IsUrlSafe("https://evil.com");
 
 ## Version
 
-SDK: **0.16.4** | Binary: **0.16.4** (bundled)
+SDK: **0.16.5** | Binary: **0.16.5** (bundled)
 
 ## Links
 
