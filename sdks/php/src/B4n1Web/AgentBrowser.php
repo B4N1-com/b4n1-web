@@ -30,10 +30,11 @@ final class AgentBrowser
         int $timeout = 30,
         ?string $binary = null,
         ?callable $runner = null,
+        ?string $packageDir = null,
     ) {
         $this->mode = $mode;
         $this->timeout = $timeout;
-        $this->binary = $binary ?? Binary::resolveOrThrow();
+        $this->binary = $binary ?? Binary::resolveOrThrow($packageDir);
         $this->runner = $runner ?? [$this, 'runProcess'];
     }
 

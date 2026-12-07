@@ -38,13 +38,17 @@ module B4n1Web
     end
 
     # Returns the absolute path of a runnable b4n1web binary or nil.
-    def resolve
+    #
+    # package_dir es la raíz del paquete y existe para poder probar el caso
+    # "no hay motor empaquetado" con un directorio vacío: la gema real siempre
+    # trae el suyo en lib/b4n1web/bin.
+    def resolve(package_dir: __dir__)
       env = ENV["B4N1WEB_BIN_PATH"]
       return env if env && File.file?(env) && File.executable?(env)
 
       name = platform_binary_name
       if name
-        bundled = File.expand_path(File.join(__dir__, "bin", name))
+        bundled = File.expand_path(File.join(package_dir, "bin", name))
         return bundled if File.file?(bundled) && File.executable?(bundled)
       end
 
@@ -63,8 +67,8 @@ module B4n1Web
     end
 
     # Same as resolve but raises loudly (no silent nil).
-    def resolve!
-      resolve || raise(BinaryNotFoundError,
+    def resolve!(**opts)
+      resolve(**opts) || raise(BinaryNotFoundError,
                        "b4n1web binary not found. Install it (curl -sL " \
                        "https://raw.githubusercontent.com/B4N1-com/b4n1-web/" \
                        "master/scripts/install.sh | bash) or set B4N1WEB_BIN_PATH.")

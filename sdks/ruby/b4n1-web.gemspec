@@ -13,8 +13,11 @@ Gem::Specification.new do |spec|
 
   spec.required_ruby_version = ">= 3.0"
 
-  spec.files = Dir.glob("lib/**/*.rb") + Dir.glob("bin/*") +
-               %w[README.md LICENSE EULA.txt]
+  # `lib/**/*.rb` alone ships the wrapper without the engine: the SDK resolves
+  # `lib/b4n1web/bin/<platform>`, so those files must be in the gem too (the
+  # smoke measured a gem that installed and then could not run anything).
+  spec.files = Dir.glob("lib/**/*.rb") + Dir.glob("lib/b4n1web/bin/*") +
+               Dir.glob("bin/*") + %w[README.md LICENSE EULA.txt]
   spec.bindir        = "bin"
   spec.executables   = ["b4n1web"]
   spec.require_paths = ["lib"]

@@ -23,7 +23,7 @@ import java.util.stream.Collectors;
  * }</pre>
  */
 public class AgentBrowser implements AutoCloseable {
-    private static final String SDK_VERSION = "0.16.5";
+    private static final String SDK_VERSION = "0.16.6";
     private final BrowserOptions options;
     private final String binaryPath;
 
@@ -303,7 +303,12 @@ public class AgentBrowser implements AutoCloseable {
 
     /** Last resort: the engine on PATH, the way every other SDK finds it. */
     private static String searchPath() {
-        String executable = System.getProperty("os.name").toLowerCase(Locale.ROOT).contains("windows")
+        // os.name can be absent (a host that cleared it): read it once and
+        // treat "unknown" as non-Windows instead of dereferencing null. Before,
+        // an empty HOME plus a missing os.name threw NPE here instead of the
+        // documented not-found path (BinaryNotFoundException).
+        String os = System.getProperty("os.name");
+        String executable = (os != null && os.toLowerCase(Locale.ROOT).contains("windows"))
                 ? "b4n1web.exe" : "b4n1web";
         String path = System.getenv("PATH");
         if (path == null) {

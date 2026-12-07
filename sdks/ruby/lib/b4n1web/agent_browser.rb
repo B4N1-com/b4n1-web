@@ -28,11 +28,11 @@ module B4n1Web
     #   run(argv, timeout:) -> [stdout, stderr, status_int]). Tests inject a
     #   fake; production uses the real Open3-based runner below.
     # binary: explicit binary path override (skips auto-resolution).
-    def initialize(mode: BrowserMode::LIGHT, timeout: 30, runner: nil, binary: nil)
+    def initialize(mode: BrowserMode::LIGHT, timeout: 30, runner: nil, binary: nil, package_dir: nil)
       @mode = mode
       @timeout = timeout
       @runner = runner || RealRunner.new
-      @binary = binary || Binary.resolve!
+      @binary = binary || Binary.resolve!(**(package_dir ? { package_dir: package_dir } : {}))
     end
 
     # Binary path resolved at construction (parity with the other SDKs).
