@@ -7,7 +7,7 @@ Gem::Specification.new do |spec|
   spec.email         = ["b4n1@b4n1.com"]
 
   spec.summary       = "B4n1Web - Agentic Browser Engine for AI agents"
-  spec.description   = "Ultra-lightweight headless browser with bundled binary for AI agents. Supports Light/JS/Render modes."
+  spec.description   = "Ultra-lightweight headless browser for AI agents. The engine is fetched once from the release, verified by SHA-256 and cached. Supports Light/JS/Render modes."
   spec.homepage      = "https://b4n1.com"
   spec.license       = "BUSL-1.1"
 
@@ -16,7 +16,7 @@ Gem::Specification.new do |spec|
   # `lib/**/*.rb` alone ships the wrapper without the engine: the SDK resolves
   # `lib/b4n1web/bin/<platform>`, so those files must be in the gem too (the
   # smoke measured a gem that installed and then could not run anything).
-  spec.files = Dir.glob("lib/**/*.rb") + Dir.glob("lib/b4n1web/bin/*") +
+  spec.files = Dir.glob("lib/**/*.rb") +
                Dir.glob("bin/*") + %w[README.md LICENSE EULA.txt]
   spec.bindir        = "bin"
   spec.executables   = ["b4n1web"]

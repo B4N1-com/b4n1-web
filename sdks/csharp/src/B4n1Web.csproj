@@ -27,26 +27,8 @@
   </ItemGroup>
 
   <ItemGroup>
-    <EmbeddedResource Include="native/linux-amd64/b4n1web">
-      <LogicalName>B4N1Web.native.linux-amd64.b4n1web</LogicalName>
-    </EmbeddedResource>
-    <EmbeddedResource Include="native/linux-arm64/b4n1web">
-      <LogicalName>B4N1Web.native.linux-arm64.b4n1web</LogicalName>
-    </EmbeddedResource>
-    <EmbeddedResource Include="native/macos-x64/b4n1web">
-      <LogicalName>B4N1Web.native.macos-x64.b4n1web</LogicalName>
-    </EmbeddedResource>
-    <EmbeddedResource Include="native/macos-arm64/b4n1web">
-      <LogicalName>B4N1Web.native.macos-arm64.b4n1web</LogicalName>
-    </EmbeddedResource>
-    <EmbeddedResource Include="native/windows-amd64/b4n1web.exe">
-      <LogicalName>B4N1Web.native.windows-amd64.b4n1web.exe</LogicalName>
-    </EmbeddedResource>
     <!-- windows-arm64: no se compila en local (sin Windows SDK, AGENTS.md §11.24).
          Condicional para no romper el pack cuando el binario no existe. -->
-    <EmbeddedResource Include="native/windows-arm64/b4n1web.exe" Condition="Exists('native/windows-arm64/b4n1web.exe')">
-      <LogicalName>B4N1Web.native.windows-arm64.b4n1web.exe</LogicalName>
-    </EmbeddedResource>
   </ItemGroup>
 
 </Project>

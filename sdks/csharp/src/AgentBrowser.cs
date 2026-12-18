@@ -311,36 +311,13 @@ public class AgentBrowser : IDisposable
     // unreachable otherwise — the test assembly ships the natives.
     private static bool s_skipBundledForTests = false;
 
+    /// <summary>
+    /// Ruta del motor: B4N1_WEB_BIN (o el alias) o el asset del release,
+    /// verificado por SHA-256 y cacheado. Sin bin/ empotrado ni PATH.
+    /// </summary>
     private static string FindBinary()
     {
-        // 1. Check bundled binary (extracted from embedded resource for current platform)
-        if (!s_skipBundledForTests)
-        {
-            var bundledPath = ExtractBundledBinary();
-            if (!string.IsNullOrEmpty(bundledPath))
-            {
-                return bundledPath;
-            }
-        }
-
-        // 2. Check system install locations
-        var possiblePaths = new[]
-        {
-            "/usr/local/bin/b4n1web",
-            "/usr/bin/b4n1web",
-            Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.UserProfile), ".local/bin/b4n1web"),
-            Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.UserProfile), ".b4n1web/bin/b4n1web"),
-        };
-
-        foreach (var path in possiblePaths)
-        {
-            if (File.Exists(path))
-            {
-                return path;
-            }
-        }
-
-        return string.Empty;
+        return Resolver.Resolve();
     }
 
     /// <summary>

@@ -3,6 +3,8 @@
 require "rbconfig"
 require_relative "errors"
 
+require_relative "../resolver"
+
 module B4n1Web
   # Resolves the b4n1web binary. Order mirrors the Python/JS/C#/Java SDKs:
   #   1. B4N1WEB_BIN_PATH (explicit override, must exist + be executable)
@@ -42,28 +44,13 @@ module B4n1Web
     # package_dir es la raíz del paquete y existe para poder probar el caso
     # "no hay motor empaquetado" con un directorio vacío: la gema real siempre
     # trae el suyo en lib/b4n1web/bin.
+    # El motor sale de B4N1_WEB_BIN (o el alias B4N1WEB_BIN_PATH) o del asset
+    # del release, verificado por SHA-256 y cacheado. Ya no hay bin/ empotrado
+    # ni busqueda por rutas del sistema: un motor que nadie verifico no se usa.
     def resolve(package_dir: __dir__)
-      env = ENV["B4N1WEB_BIN_PATH"]
-      return env if env && File.file?(env) && File.executable?(env)
-
-      name = platform_binary_name
-      if name
-        bundled = File.expand_path(File.join(package_dir, "bin", name))
-        return bundled if File.file?(bundled) && File.executable?(bundled)
-      end
-
-      candidates = []
-      candidates << ENV["B4N1WEB_BINARY"] if ENV["B4N1WEB_BINARY"]
-      home = Dir.home
-      candidates << File.join(home, ".local", "bin", "b4n1web")
-      candidates << File.join(home, ".b4n1web", "bin", "b4n1web")
-      candidates << "/usr/local/bin/b4n1web"
-      candidates << "/usr/bin/b4n1web"
-      ENV.fetch("PATH", "").split(File::PATH_SEPARATOR).each do |dir|
-        candidates << File.join(dir, "b4n1web")
-      end
-
-      candidates.compact.find { |p| File.file?(p) && File.executable?(p) }
+      B4n1WebResolver.binary_path
+    rescue StandardError
+      nil
     end
 
     # Same as resolve but raises loudly (no silent nil).

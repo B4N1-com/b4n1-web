@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace B4n1Web;
 
+require_once __DIR__ . '/../Resolver.php';
+
 use B4n1Web\Exception\BinaryNotFoundException;
 
 /**
@@ -36,48 +38,17 @@ final class Binary
      *   Existe para poder probar el caso "no hay motor empaquetado" con un
      *   directorio vacío: el paquete real SIEMPRE trae el suyo.
      */
+    /**
+     * Ruta del motor: B4N1_WEB_BIN (o el alias) o el asset del release,
+     * verificado y cacheado. Sin bin/ empotrado ni rutas del sistema.
+     */
     public static function resolve(?string $packageDir = null): ?string
     {
-        $env = getenv('B4N1WEB_BIN_PATH');
-        if (is_string($env) && $env !== '' && self::isRunnable($env)) {
-            return $env;
+        try {
+            return \B4n1\Web\Resolver::binaryPath();
+        } catch (\Throwable $e) {
+            return null;
         }
-
-        // El paquete trae el motor en bin/. Sin este paso, instalar por Composer
-        // dejaba un SDK que nunca encontraba su propio binario: el smoke midió
-        // "b4n1web binary not found" con el fichero ahí al lado (2026-12-05).
-        $bundled = self::bundledBinary($packageDir);
-        if ($bundled !== null && self::isRunnable($bundled)) {
-            return $bundled;
-        }
-
-        $candidates = [];
-        $binaryEnv = getenv('B4N1WEB_BINARY');
-        if (is_string($binaryEnv) && $binaryEnv !== '') {
-            $candidates[] = $binaryEnv;
-        }
-        $home = getenv('HOME') ?: (getenv('USERPROFILE') ?: '');
-        if ($home !== '') {
-            $candidates[] = $home . '/.local/bin/b4n1web';
-            $candidates[] = $home . '/.b4n1web/bin/b4n1web';
-        }
-        $candidates[] = '/usr/local/bin/b4n1web';
-        $candidates[] = '/usr/bin/b4n1web';
-
-        $path = getenv('PATH');
-        if (is_string($path) && $path !== '') {
-            foreach (explode(PATH_SEPARATOR, $path) as $dir) {
-                $candidates[] = rtrim($dir, '/\\') . DIRECTORY_SEPARATOR . 'b4n1web';
-            }
-        }
-
-        foreach ($candidates as $candidate) {
-            if (self::isRunnable($candidate)) {
-                return $candidate;
-            }
-        }
-
-        return null;
     }
 
     /** Ruta del motor empaquetado en este paquete, o null en una plataforma sin

@@ -14,7 +14,6 @@ import (
 	"fmt"
 	"os"
 	"os/exec"
-	"path/filepath"
 	"runtime"
 	"strings"
 	"time"
@@ -152,43 +151,11 @@ func ParsePage(url, output string) (*Page, error) {
 //  4. PATH scan
 func resolveBinary(explicit string) (string, error) {
 	if explicit != "" {
-		// Explicit override is taken as-is (parity with the Ruby/PHP SDKs):
-		// a missing binary surfaces as a loud spawn error at run time.
-		return explicit, nil
+		return explicit, nil // override del llamante, tal cual
 	}
-
-	if env := os.Getenv("B4N1WEB_BIN_PATH"); env != "" && runnable(env) {
-		return env, nil
-	}
-
-	candidates := []string{}
-	if binaryEnv := os.Getenv("B4N1WEB_BINARY"); binaryEnv != "" {
-		candidates = append(candidates, binaryEnv)
-	}
-	if home, err := os.UserHomeDir(); err == nil && home != "" {
-		candidates = append(candidates,
-			filepath.Join(home, ".local", "bin", "b4n1web"),
-			filepath.Join(home, ".b4n1web", "bin", "b4n1web"),
-		)
-	}
-	candidates = append(candidates, "/usr/local/bin/b4n1web", "/usr/bin/b4n1web")
-
-	exe := "b4n1web"
-	if currentGOOS == "windows" {
-		exe += ".exe"
-	}
-	for _, dir := range strings.Split(os.Getenv("PATH"), string(os.PathListSeparator)) {
-		if dir != "" {
-			candidates = append(candidates, filepath.Join(dir, exe))
-		}
-	}
-
-	for _, candidate := range candidates {
-		if runnable(candidate) {
-			return candidate, nil
-		}
-	}
-	return "", fmt.Errorf("%w. Install it (curl -sL https://raw.githubusercontent.com/B4N1-com/b4n1-web/master/scripts/install.sh | bash) or set B4N1WEB_BIN_PATH", ErrBinaryNotFound)
+	// El motor sale de B4N1_WEB_BIN (o el alias) o del asset del release,
+	// verificado por SHA-256 y cacheado. Sin bin/ empotrado ni PATH.
+	return resolveEngine()
 }
 
 func runnable(path string) bool {

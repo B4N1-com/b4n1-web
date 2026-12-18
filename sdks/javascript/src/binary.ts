@@ -2,6 +2,7 @@ import * as os from 'os';
 import * as fs from 'fs';
 import * as path from 'path';
 import { execSync } from 'child_process';
+import { resolveSync } from './resolver';
 
 const PLATFORM_BINARIES: Record<string, string> = {
   'linux-x64': 'b4n1web-linux-amd64',
@@ -19,56 +20,14 @@ function getPlatformBinaryName(): string | null {
 }
 
 export function getB4n1webBinary(): string | null {
-  const envPath = process.env.B4N1WEB_BIN_PATH;
-  if (envPath) {
-    try {
-      fs.accessSync(envPath, fs.constants.X_OK);
-      return envPath;
-    } catch {}
+  // El paquete es el SDK, no el motor: sale de B4N1_WEB_BIN (puerta offline) o
+  // del asset del release, verificado por SHA-256 y cacheado. Sin bin/
+  // empotrado y sin adivinar por rutas de PATH.
+  try {
+    return resolveSync();
+  } catch {
+    return null;
   }
-
-  const binName = getPlatformBinaryName();
-  if (binName) {
-    const bundled = path.join(__dirname, '..', 'bin', binName);
-    try {
-      fs.chmodSync(bundled, 0o755);
-    } catch {}
-    try {
-      fs.accessSync(bundled, fs.constants.X_OK);
-      return bundled;
-    } catch {}
-  }
-
-  const home = os.homedir();
-  const paths: string[] = [];
-
-  const envBinary = process.env.B4N1WEB_BINARY;
-  if (envBinary) paths.push(envBinary);
-
-  paths.push(
-    home + '/.local/bin/b4n1web',
-    home + '/.b4n1web/bin/b4n1web',
-    '/usr/local/bin/b4n1web',
-    '/usr/bin/b4n1web',
-  );
-
-  const pathEnv = process.env.PATH || '';
-  const pathDirs = pathEnv.split(':').filter(p => p);
-  for (const dir of pathDirs) {
-    paths.push(dir + '/b4n1web');
-  }
-
-  for (const filePath of paths) {
-    try {
-      if (fs.existsSync(filePath)) {
-        const stats = fs.statSync(filePath);
-        if (stats.isFile() && (stats.mode & 0o111) !== 0) {
-          return filePath;
-        }
-      }
-    } catch {}
-  }
-  return null;
 }
 
 export function getB4n1webVersion(): string | null {

@@ -260,45 +260,19 @@ public class AgentBrowser implements AutoCloseable {
      * variable is an override, so a value that is not executable fails loud
      * instead of silently running some other copy.
      */
-    private String findBinary() {
-        String env = System.getenv("B4N1WEB_BIN_PATH");
-        if (env != null && !env.isEmpty()) {
-            File explicit = new File(env);
-            if (!explicit.isFile() || !explicit.canExecute()) {
-                throw new IllegalStateException(
-                        "B4N1WEB_BIN_PATH is set but is not an executable file: " + env);
-            }
-            return env;
-        }
-
+    /**
+     * Ruta del motor: B4N1_WEB_BIN (o el alias B4N1WEB_BIN_PATH) o el asset del
+     * release, verificado por SHA-256 y cacheado. Sin bin/ empotrado ni PATH.
+     */
+    private static String findBinary() {
         try {
-            String resourcePath = getPlatformResourcePath();
-            if (resourcePath != null) {
-                java.net.URL url = getClass().getResource(resourcePath);
-                if (url != null) {
-                    File bundledBinary = extractBundledBinary(resourcePath);
-                    if (bundledBinary != null && bundledBinary.canExecute()) {
-                        return bundledBinary.getAbsolutePath();
-                    }
-                }
-            }
-        } catch (Exception e) {
+            return Resolver.resolve();
+        } catch (Resolver.ResolverException e) {
+            // The wrapper's public contract stays BinaryNotFoundException (and
+            // getVersion -> "unknown"); typed resolver codes are available from
+            // Resolver.resolve() directly.
+            return null;
         }
-
-        String[] possiblePaths = {
-            "/usr/local/bin/b4n1web",
-            "/usr/bin/b4n1web",
-            System.getProperty("user.home") + "/.local/bin/b4n1web",
-            System.getProperty("user.home") + "/.b4n1web/bin/b4n1web"
-        };
-
-        for (String path : possiblePaths) {
-            File f = new File(path);
-            if (f.exists() && f.canExecute()) {
-                return path;
-            }
-        }
-        return searchPath();
     }
 
     /** Last resort: the engine on PATH, the way every other SDK finds it. */
@@ -381,8 +355,8 @@ public class AgentBrowser implements AutoCloseable {
      * Get B4n1Web binary version.
      */
     public static String getVersion() {
-        String path = new AgentBrowser(new BrowserOptions()).binaryPath;
-        if (path == null) {
+        String path = findBinary();
+        if (path == null || path.isEmpty()) {
             return "unknown";
         }
         try {
