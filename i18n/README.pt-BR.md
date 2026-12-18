@@ -105,10 +105,10 @@ uvx b4n1-web mcp
 
 | Linguagem | Package | Version | Binário |
 |----------|---------|---------|--------|
-| Python | `b4n1-web` | 0.16.3 | Integrado |
-| JavaScript/TypeScript | `b4n1-web` | 0.16.3 | Integrado |
-| Java | `com.b4n1:b4n1-web` | 0.16.3 | Integrado |
-| C# (.NET) | `B4n1Web` | 0.16.3 | Integrado |
+| Python | `b4n1-web` | 0.16.6 | Integrado |
+| JavaScript/TypeScript | `b4n1-web` | 0.16.6 | Integrado |
+| Java | `com.b4n1:b4n1-web` | 0.16.6 | Integrado |
+| C# (.NET) | `B4n1Web` | 0.16.6 | Integrado |
 
 ## Documentação
 
