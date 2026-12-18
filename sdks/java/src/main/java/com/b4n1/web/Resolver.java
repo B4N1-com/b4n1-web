@@ -11,7 +11,6 @@ import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.security.MessageDigest;
 import java.time.Duration;
-import java.util.HexFormat;
 import java.util.Locale;
 import java.util.function.Function;
 
@@ -115,7 +114,16 @@ public final class Resolver {
 
     private static String sha256(Path file) throws Exception {
         MessageDigest md = MessageDigest.getInstance("SHA-256");
-        return HexFormat.of().formatHex(md.digest(Files.readAllBytes(file)));
+        byte[] digest = md.digest(Files.readAllBytes(file));
+        // HexFormat is Java 17+ and this SDK targets 11: the loop keeps the
+        // wrapper compiling on the oldest runtime we publish for (the b4n1-notary
+        // wrapper hit exactly this and its EXEC check went red).
+        StringBuilder hex = new StringBuilder(digest.length * 2);
+        for (byte b : digest) {
+            hex.append(Character.forDigit((b >> 4) & 0xF, 16));
+            hex.append(Character.forDigit(b & 0xF, 16));
+        }
+        return hex.toString();
     }
 
     private static String readSums(String text, String asset) {
