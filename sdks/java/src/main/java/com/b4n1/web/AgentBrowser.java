@@ -23,7 +23,7 @@ import java.util.stream.Collectors;
  * }</pre>
  */
 public class AgentBrowser implements AutoCloseable {
-    private static final String SDK_VERSION = "0.16.6";
+    private static final String SDK_VERSION = "0.16.7";
     private final BrowserOptions options;
     private final String binaryPath;
 

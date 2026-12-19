@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "b4n1-web"
-version = "0.16.6"
+version = "0.16.7"
 description = "B4n1Web - Agentic Browser Engine for AI agents. Ultra-lightweight headless browser with bundled binary."
 authors = [
     {name = "Bani Montoya", email = "banimontoya@gmail.com"}
@@ -37,9 +37,8 @@ Repository = "https://github.com/B4N1-com/b4n1-web"
 b4n1web-install = "b4n1web.__main__:install_command"
 
 [tool.setuptools]
-packages = ["b4n1web", "b4n1web.bin"]
+packages = ["b4n1web"]
 
 [tool.setuptools.package-data]
-"b4n1web.bin" = ["*"]
 "b4n1web" = ["README.md"]
 "*" = ["README.md"]

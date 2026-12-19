@@ -20,7 +20,7 @@ import (
 )
 
 // SDKVersion is bumped by scripts/bump-version.sh alongside the other SDKs.
-const SDKVersion = "0.16.6"
+const SDKVersion = "0.16.7"
 
 // BrowserMode selects how the binary fetches the page.
 type BrowserMode string

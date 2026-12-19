@@ -8,7 +8,7 @@ require "uri"
 # El paquete es el SDK: el motor viaja como asset del release v<SDK_VERSION>,
 # se verifica por SHA-256 y se cachea. B4N1_WEB_BIN gana siempre.
 module B4n1WebResolver
-  SDK_VERSION = "0.16.6"
+  SDK_VERSION = "0.16.7"
   BIN_ENV = "B4N1_WEB_BIN"
   CACHE_ENV = "B4N1_WEB_CACHE_DIR"
   BASE_ENV = "B4N1_WEB_RELEASE_BASE_URL"

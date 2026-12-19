@@ -1,20 +1,8 @@
 # Release history — b4n1-web
 
-The current release is **0.16.6**. Every language package on every channel
+The current release is **0.16.4**. Every language package on every channel
 carries the same version and ships the prebuilt engine for its platform, so
 nothing is compiled on the client machine.
-
-## 0.16.6 — 2026-12-16
-
-- PHP and Ruby wrappers refreshed, and the engines they fetch are the declared
-  version again.
-- The package carries no engine of its own: it downloads the prebuilt binary for
-  your platform on first use, so nothing is compiled on your machine.
-
-## 0.16.5 — 2026-12-03
-
-- Release with matching Linux binaries: the engine a package fetches is the
-  version the package declares.
 
 ## 0.16.4 — 2026-11-25
 
