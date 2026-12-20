@@ -49,7 +49,7 @@ Naviguez vers des URLs, extrayez du contenu structuré (markdown, liens, capture
 
 - **35 MCP tools** — Intégration IA
 - **Single self-contained binary** ~11MB, no runtime dependencies
-- **7 language SDKs** (Python, JavaScript/TypeScript, Java, C#, Ruby, PHP, Go) with bundled binary
+- **7 language SDKs** (Python, JavaScript/TypeScript, Java, C#, Ruby, PHP, Go) with binary downloaded from the GitHub release
 - **Fully static** — works on any Linux, no system libraries required
 - **Three modes**: Light (instant), JS (scripts), Render (Chromium)
 - **Security shield**: domain filtering, safe browsing
@@ -105,10 +105,10 @@ uvx b4n1-web mcp
 
 | Langage | Package | Version | Binaire |
 |----------|---------|---------|--------|
-| Python | `b4n1-web` | 0.16.6 | Intégré |
-| JavaScript/TypeScript | `b4n1-web` | 0.16.6 | Intégré |
-| Java | `com.b4n1:b4n1-web` | 0.16.6 | Intégré |
-| C# (.NET) | `B4n1Web` | 0.16.6 | Intégré |
+| Python | `b4n1-web` | 0.16.8 | Resolver (GitHub release / env / system / PATH) |
+| JavaScript/TypeScript | `b4n1-web` | 0.16.8 | Resolver (GitHub release / env / system / PATH) |
+| Java | `com.b4n1:b4n1-web` | 0.16.8 | Resolver (GitHub release / env / system / PATH) |
+| C# (.NET) | `B4n1Web` | 0.16.8 | Resolver (GitHub release / env / system / PATH) |
 
 ## Documentation
 

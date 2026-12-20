@@ -49,7 +49,7 @@ URL 탐색, 구조화된 콘텐츠 추출(Markdown, 링크, 스크린샷), 에�
 
 - **35 MCP tools** — AI 에이전트 통합
 - **Single self-contained binary** ~11MB, no runtime dependencies
-- **7 language SDKs** (Python, JavaScript/TypeScript, Java, C#, Ruby, PHP, Go) with bundled binary
+- **7 language SDKs** (Python, JavaScript/TypeScript, Java, C#, Ruby, PHP, Go) with binary downloaded from the GitHub release
 - **Fully static** — works on any Linux, no system libraries required
 - **Three modes**: Light (instant), JS (scripts), Render (Chromium)
 - **Security shield**: domain filtering, safe browsing
@@ -105,10 +105,10 @@ uvx b4n1-web mcp
 
 | 언어 | Package | Version | 바이너리 |
 |----------|---------|---------|--------|
-| Python | `b4n1-web` | 0.16.6 | 번들 |
-| JavaScript/TypeScript | `b4n1-web` | 0.16.6 | 번들 |
-| Java | `com.b4n1:b4n1-web` | 0.16.6 | 번들 |
-| C# (.NET) | `B4n1Web` | 0.16.6 | 번들 |
+| Python | `b4n1-web` | 0.16.8 | Resolver (GitHub release / env / system / PATH) |
+| JavaScript/TypeScript | `b4n1-web` | 0.16.8 | Resolver (GitHub release / env / system / PATH) |
+| Java | `com.b4n1:b4n1-web` | 0.16.8 | Resolver (GitHub release / env / system / PATH) |
+| C# (.NET) | `B4n1Web` | 0.16.8 | Resolver (GitHub release / env / system / PATH) |
 
 ## 문서
 

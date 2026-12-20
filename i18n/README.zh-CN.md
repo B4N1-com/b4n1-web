@@ -49,7 +49,7 @@
 
 - **35 MCP tools** — AI 智能体集成
 - **Single self-contained binary** ~11MB, no runtime dependencies
-- **7 language SDKs** (Python, JavaScript/TypeScript, Java, C#, Ruby, PHP, Go) with bundled binary
+- **7 language SDKs** (Python, JavaScript/TypeScript, Java, C#, Ruby, PHP, Go) with binary downloaded from the GitHub release
 - **Fully static** — works on any Linux, no system libraries required
 - **Three modes**: Light (instant), JS (scripts), Render (Chromium)
 - **Security shield**: domain filtering, safe browsing
@@ -105,10 +105,10 @@ uvx b4n1-web mcp
 
 | 语言 | Package | Version | 二进制 |
 |----------|---------|---------|--------|
-| Python | `b4n1-web` | 0.16.6 | 内置 |
-| JavaScript/TypeScript | `b4n1-web` | 0.16.6 | 内置 |
-| Java | `com.b4n1:b4n1-web` | 0.16.6 | 内置 |
-| C# (.NET) | `B4n1Web` | 0.16.6 | 内置 |
+| Python | `b4n1-web` | 0.16.8 | 内置 |
+| JavaScript/TypeScript | `b4n1-web` | 0.16.8 | 内置 |
+| Java | `com.b4n1:b4n1-web` | 0.16.8 | 内置 |
+| C# (.NET) | `B4n1Web` | 0.16.8 | 内置 |
 
 ## 文档
 

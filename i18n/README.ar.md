@@ -49,7 +49,7 @@
 
 - **35 MCP tools** — دمج وكلاء الذكاء الاصطناعي
 - **Single self-contained binary** ~11MB, no runtime dependencies
-- **7 language SDKs** (Python, JavaScript/TypeScript, Java, C#, Ruby, PHP, Go) with bundled binary
+- **7 language SDKs** (Python, JavaScript/TypeScript, Java, C#, Ruby, PHP, Go) with binary downloaded from the GitHub release
 - **Fully static** — works on any Linux, no system libraries required
 - **Three modes**: Light (instant), JS (scripts), Render (Chromium)
 - **Security shield**: domain filtering, safe browsing
@@ -105,10 +105,10 @@ uvx b4n1-web mcp
 
 | اللغة | Package | Version | الملف الثنائي |
 |----------|---------|---------|--------|
-| Python | `b4n1-web` | 0.16.6 | مدمج |
-| JavaScript/TypeScript | `b4n1-web` | 0.16.6 | مدمج |
-| Java | `com.b4n1:b4n1-web` | 0.16.6 | مدمج |
-| C# (.NET) | `B4n1Web` | 0.16.6 | مدمج |
+| Python | `b4n1-web` | 0.16.8 | Resolver (GitHub release / env / system / PATH) |
+| JavaScript/TypeScript | `b4n1-web` | 0.16.8 | Resolver (GitHub release / env / system / PATH) |
+| Java | `com.b4n1:b4n1-web` | 0.16.8 | Resolver (GitHub release / env / system / PATH) |
+| C# (.NET) | `B4n1Web` | 0.16.8 | Resolver (GitHub release / env / system / PATH) |
 
 ## التوثيق
 

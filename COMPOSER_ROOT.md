@@ -8,8 +8,8 @@ campos de `sdks/php/composer.json` con las rutas remapeadas al subdirectorio
 (`autoload` → `sdks/php/src/B4n1Web/`, `bin` → `sdks/php/bin/b4n1web`).
 
 **La versión NO se escribe aquí**: composer la deriva del **tag git de la raíz**
-del repositorio (de ahí que el release se etiquete `v0.16.6` y no
-`sdks/php/v0.16.6`).
+del repositorio (de ahí que el release se etiquete `v0.16.8` y no
+`sdks/php/v0.16.8`).
 
 **Regla de sincronía**: los dos manifiestos describen el MISMO paquete. Los
 campos `name`, `license`, `type`, `require`, `keywords`, `homepage`, `support` y
