@@ -139,8 +139,8 @@ spawn(bin, ['mcp'], { stdio: 'inherit' });
 
 ## Version
 
-SDK version: **0.16.7**
-Bundled binary version: **0.16.7**
+SDK version: **0.16.8**
+Bundled binary version: **0.16.8**
 
 ## Links
 

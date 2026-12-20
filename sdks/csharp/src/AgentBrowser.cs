@@ -21,7 +21,7 @@ namespace B4N1Web;
 /// </example>
 public class AgentBrowser : IDisposable
 {
-    private const string SdkVersion = "0.16.7";
+    private const string SdkVersion = "0.16.8";
     private readonly BrowserOptions _options;
     private readonly string _binaryPath;
     private readonly IProcessRunner _runner;
@@ -317,7 +317,17 @@ public class AgentBrowser : IDisposable
     /// </summary>
     private static string FindBinary()
     {
-        return Resolver.Resolve();
+        try
+        {
+            return Resolver.Resolve();
+        }
+        catch (Resolver.ResolverException)
+        {
+            // The wrapper's public contract stays BinaryNotFoundException (and
+            // GetVersion -> "unknown"); typed resolver codes are available from
+            // Resolver.Resolve() directly.
+            return string.Empty;
+        }
     }
 
     /// <summary>
