@@ -18,7 +18,7 @@ namespace B4N1Web
     public static class Resolver
     {
         public const string Crate = "b4n1-web";
-        public const string Version = "0.16.8";
+        public const string Version = "0.16.9";
         public const string BinEnv = "B4N1_WEB_BIN";
         public const string LegacyEnv = "B4N1_WEB_BIN_PATH";
         public const string CacheEnv = "B4N1_WEB_CACHE_DIR";

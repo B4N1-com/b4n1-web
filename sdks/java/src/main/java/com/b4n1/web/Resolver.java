@@ -25,7 +25,7 @@ import java.util.function.Function;
 public final class Resolver {
 
     public static final String CRATE = "b4n1-web";
-    public static final String VERSION = "0.16.8";
+    public static final String VERSION = "0.16.9";
     public static final String BIN_ENV = "B4N1_WEB_BIN";
     public static final String LEGACY_ENV = "B4N1_WEB_BIN_PATH";
     public static final String CACHE_ENV = "B4N1_WEB_CACHE_DIR";

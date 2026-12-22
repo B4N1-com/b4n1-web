@@ -105,10 +105,10 @@ uvx b4n1-web mcp
 
 | 언어 | Package | Version | 바이너리 |
 |----------|---------|---------|--------|
-| Python | `b4n1-web` | 0.16.8 | Resolver (GitHub release / env / system / PATH) |
-| JavaScript/TypeScript | `b4n1-web` | 0.16.8 | Resolver (GitHub release / env / system / PATH) |
-| Java | `com.b4n1:b4n1-web` | 0.16.8 | Resolver (GitHub release / env / system / PATH) |
-| C# (.NET) | `B4n1Web` | 0.16.8 | Resolver (GitHub release / env / system / PATH) |
+| Python | `b4n1-web` | 0.16.9 | Resolver (GitHub release / env / system / PATH) |
+| JavaScript/TypeScript | `b4n1-web` | 0.16.9 | Resolver (GitHub release / env / system / PATH) |
+| Java | `com.b4n1:b4n1-web` | 0.16.9 | Resolver (GitHub release / env / system / PATH) |
+| C# (.NET) | `B4n1Web` | 0.16.9 | Resolver (GitHub release / env / system / PATH) |
 
 ## 문서
 

@@ -124,8 +124,8 @@ except BinaryNotFoundError:
 
 ## Version
 
-SDK version: **0.16.8**
-Bundled binary version: **0.16.8**
+SDK version: **0.16.9**
+Bundled binary version: **0.16.9**
 
 ## Links
 
