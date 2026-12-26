@@ -1,8 +1,13 @@
 # Release history — b4n1-web
 
-The current release is **0.16.9**. Every language package on every channel
+The current release is **0.16.10**. Every language package on every channel
 carries the same version and ships the prebuilt engine for its platform, so
 nothing is compiled on the client machine.
+
+## 0.16.10 — 2026-12-26
+
+- Engine rebuilt as a single b4n1lang binary (jewels linked) for all seven platforms.
+- SDK wrappers bumped to 0.16.10.
 
 ## 0.16.9 — 2026-12-22
 
