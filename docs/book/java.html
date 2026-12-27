@@ -15,8 +15,8 @@
         <link rel="icon" href="favicon-de23e50b.svg">
         <link rel="shortcut icon" href="favicon-8114d1fc.png">
         <link rel="stylesheet" href="css/variables-8adf115d.css">
-        <link rel="stylesheet" href="css/general-0392ca55.css">
-        <link rel="stylesheet" href="css/chrome-fc474251.css">
+        <link rel="stylesheet" href="css/general-e96d0476.css">
+        <link rel="stylesheet" href="css/chrome-d279d366.css">
         <link rel="stylesheet" href="css/print-9e4910d8.css" media="print">
 
         <!-- Fonts -->
@@ -35,7 +35,7 @@
             const path_to_root = "";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "searchindex-7d5d938b.js";
+            window.path_to_searchindex_js = "searchindex-e8b2ebe3.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="toc-75188683.js"></script>
@@ -187,13 +187,15 @@
 <pre><code class="language-xml">&lt;dependency&gt;
     &lt;groupId&gt;com.b4n1&lt;/groupId&gt;
     &lt;artifactId&gt;b4n1-web&lt;/artifactId&gt;
-    &lt;version&gt;0.9.5&lt;/version&gt;
+    &lt;version&gt;0.16.0&lt;/version&gt;
 &lt;/dependency&gt;
 </code></pre>
 <h3 id="gradle"><a class="header" href="#gradle">Gradle</a></h3>
-<pre><code class="language-groovy">implementation 'com.b4n1:b4n1-web:0.9.5'
+<pre><code class="language-groovy">implementation 'com.b4n1:b4n1-web:0.16.0'
 </code></pre>
 <p>Requires: Java 11+</p>
+<p>Maven Central currently serves 0.16.0; the current release 0.16.10 is pending
+publication there (the other registries serve 0.16.10).</p>
 <h2 id="basic-usage"><a class="header" href="#basic-usage">Basic Usage</a></h2>
 <pre><code class="language-java">import com.b4n1.AgentBrowser;
 import com.b4n1.Page;
@@ -390,11 +392,11 @@ try (AgentBrowser browser = new AgentBrowser()) {
 } // browser.close() called automatically
 </code></pre>
 <h2 id="maven-packaging"><a class="header" href="#maven-packaging">Maven Packaging</a></h2>
-<p>The SDK is published as a single JAR with all native binaries included. No additional dependencies needed.</p>
+<p>The SDK is published as a single JAR with no additional dependencies. On first use it downloads the precompiled engine for your platform from the GitHub release and verifies it against <code>SHA256SUMS</code>.</p>
 <pre><code class="language-xml">&lt;dependency&gt;
     &lt;groupId&gt;com.b4n1&lt;/groupId&gt;
     &lt;artifactId&gt;b4n1-web&lt;/artifactId&gt;
-    &lt;version&gt;0.9.5&lt;/version&gt;
+    &lt;version&gt;0.16.0&lt;/version&gt;
 &lt;/dependency&gt;
 </code></pre>
 <h2 id="testing"><a class="header" href="#testing">Testing</a></h2>
@@ -457,7 +459,7 @@ String sdkVersion = AgentBrowser.getVersion();
 
         <script src="clipboard-1626706a.min.js"></script>
         <script src="highlight-abc7f01d.js"></script>
-        <script src="book-c22b7243.js"></script>
+        <script src="book-609e4cb8.js"></script>
 
         <!-- Custom JS scripts -->
 

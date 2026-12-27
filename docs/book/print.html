@@ -16,8 +16,8 @@
         <link rel="icon" href="favicon-de23e50b.svg">
         <link rel="shortcut icon" href="favicon-8114d1fc.png">
         <link rel="stylesheet" href="css/variables-8adf115d.css">
-        <link rel="stylesheet" href="css/general-0392ca55.css">
-        <link rel="stylesheet" href="css/chrome-fc474251.css">
+        <link rel="stylesheet" href="css/general-e96d0476.css">
+        <link rel="stylesheet" href="css/chrome-d279d366.css">
         <link rel="stylesheet" href="css/print-9e4910d8.css" media="print">
 
         <!-- Fonts -->
@@ -36,7 +36,7 @@
             const path_to_root = "";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "searchindex-7d5d938b.js";
+            window.path_to_searchindex_js = "searchindex-e8b2ebe3.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="toc-75188683.js"></script>
@@ -211,8 +211,9 @@ npm install b4n1-web
 # &lt;dependency&gt;
 #   &lt;groupId&gt;com.b4n1&lt;/groupId&gt;
 #   &lt;artifactId&gt;b4n1-web&lt;/artifactId&gt;
-#   &lt;version&gt;0.9.5&lt;/version&gt;
+#   &lt;version&gt;0.16.0&lt;/version&gt;
 # &lt;/dependency&gt;
+# Latest on Maven Central: 0.16.0 (0.16.10 pending publication there)
 
 # C# .NET
 dotnet add package B4n1Web
@@ -299,17 +300,22 @@ browser.close();
 <div class="table-wrapper">
 <table>
 <thead>
-<tr><th>Language</th><th>Package</th><th>Version</th><th>Binary Bundled</th></tr>
+<tr><th>Language</th><th>Package</th><th>Version</th><th>Engine</th></tr>
 </thead>
 <tbody>
-<tr><td>Python</td><td><code>b4n1-web</code></td><td>0.9.5</td><td>✅ All platforms</td></tr>
-<tr><td>JavaScript/TypeScript</td><td><code>b4n1-web</code></td><td>0.9.5</td><td>✅ All platforms</td></tr>
-<tr><td>Java (Maven)</td><td><code>com.b4n1:b4n1-web</code></td><td>0.9.5</td><td>✅ All platforms</td></tr>
-<tr><td>C# .NET (NuGet)</td><td><code>B4n1Web</code></td><td>0.9.5</td><td>✅ All platforms</td></tr>
+<tr><td>Python</td><td><code>b4n1-web</code></td><td>0.16.10</td><td>Downloaded from the GitHub release on first use</td></tr>
+<tr><td>JavaScript/TypeScript</td><td><code>b4n1-web</code></td><td>0.16.10</td><td>Downloaded from the GitHub release on first use</td></tr>
+<tr><td>Java (Maven)</td><td><code>com.b4n1:b4n1-web</code></td><td>0.16.10</td><td>Downloaded from the GitHub release on first use</td></tr>
+<tr><td>C# .NET (NuGet)</td><td><code>B4n1Web</code></td><td>0.16.10</td><td>Downloaded from the GitHub release on first use</td></tr>
+<tr><td>Ruby</td><td><code>b4n1-web</code></td><td>0.16.10</td><td>Downloaded from the GitHub release on first use</td></tr>
+<tr><td>PHP</td><td><code>b4n1/b4n1-web</code></td><td>0.16.10</td><td>Downloaded from the GitHub release on first use</td></tr>
+<tr><td>Go</td><td><code>b4n1-web/sdks/go</code></td><td>0.16.10</td><td>Downloaded from the GitHub release on first use</td></tr>
 </tbody>
 </table>
 </div>
-<p><strong>All platforms = linux-amd64, linux-arm64, linux-ia32, macos-x64, macos-arm64, windows-amd64</strong></p>
+<p><strong>Engine assets = b4n1web-linux-amd64, b4n1web-linux-arm64, b4n1web-linux-ia32, b4n1web-macos-x64, b4n1web-macos-arm64, b4n1web-windows-amd64.exe, b4n1web-windows-ia32.exe</strong></p>
+<p>On Maven Central the latest published artifact is 0.16.0 (0.16.10 is pending
+there); the other registries serve 0.16.10.</p>
 <h2 id="next-steps"><a class="header" href="#next-steps">Next Steps</a></h2>
 <ul>
 <li><a href="#installation">Installation</a> — Detailed install instructions for each platform</li>
@@ -351,7 +357,7 @@ sudo mv b4n1web-* /usr/local/bin/b4n1web
 </code></pre>
 <h3 id="verify-installation"><a class="header" href="#verify-installation">Verify Installation</a></h3>
 <pre><code class="language-bash">b4n1web --version
-# b4n1web 0.9.5
+# b4n1web 0.16.7
 </code></pre>
 <hr>
 <h2 id="python-sdk"><a class="header" href="#python-sdk">Python SDK</a></h2>
@@ -362,7 +368,7 @@ pip install b4n1-web
 uv pip install b4n1-web
 </code></pre>
 <p>Requires: Python 3.8+</p>
-<p>The wheel includes binaries for all 6 platforms.</p>
+<p>The wrapper downloads the precompiled engine for your platform from the GitHub release on first use and verifies it against <code>SHA256SUMS</code>.</p>
 <hr>
 <h2 id="javascripttypescript-sdk"><a class="header" href="#javascripttypescript-sdk">JavaScript/TypeScript SDK</a></h2>
 <pre><code class="language-bash"># npm
@@ -375,30 +381,30 @@ pnpm add b4n1-web
 yarn add b4n1-web
 </code></pre>
 <p>Requires: Node.js 18+</p>
-<p>The package includes binaries for all 6 platforms.</p>
+<p>The wrapper downloads the precompiled engine for your platform from the GitHub release on first use and verifies it against <code>SHA256SUMS</code>.</p>
 <hr>
 <h2 id="java-sdk"><a class="header" href="#java-sdk">Java SDK</a></h2>
 <h3 id="maven"><a class="header" href="#maven">Maven</a></h3>
 <pre><code class="language-xml">&lt;dependency&gt;
     &lt;groupId&gt;com.b4n1&lt;/groupId&gt;
     &lt;artifactId&gt;b4n1-web&lt;/artifactId&gt;
-    &lt;version&gt;0.9.5&lt;/version&gt;
+    &lt;version&gt;0.16.0&lt;/version&gt;
 &lt;/dependency&gt;
 </code></pre>
 <h3 id="gradle"><a class="header" href="#gradle">Gradle</a></h3>
-<pre><code class="language-groovy">implementation 'com.b4n1:b4n1-web:0.9.5'
+<pre><code class="language-groovy">implementation 'com.b4n1:b4n1-web:0.16.0'
 </code></pre>
-<p>Requires: Java 11+</p>
-<p>The JAR includes native binaries for all 6 platforms.</p>
+<p>Requires: Java 11+ (Maven Central currently serves 0.16.0; 0.16.10 is pending there)</p>
+<p>The JAR contains the wrapper; it downloads the precompiled engine for your platform from the GitHub release on first use and verifies it against <code>SHA256SUMS</code>.</p>
 <hr>
 <h2 id="c-net-sdk"><a class="header" href="#c-net-sdk">C# .NET SDK</a></h2>
 <pre><code class="language-bash">dotnet add package B4n1Web
 </code></pre>
 <p>Requires: .NET 6.0+</p>
-<p>The NuGet package includes native binaries for all 6 platforms.</p>
+<p>The NuGet package contains the wrapper; it downloads the precompiled engine for your platform from the GitHub release on first use and verifies it against <code>SHA256SUMS</code>.</p>
 <hr>
 <h2 id="platform-compatibility"><a class="header" href="#platform-compatibility">Platform Compatibility</a></h2>
-<p>All SDKs bundle binaries for these 6 platforms:</p>
+<p>Every SDK downloads the precompiled engine from the GitHub release; these 7 platforms have a build:</p>
 <div class="table-wrapper">
 <table>
 <thead>
@@ -411,6 +417,7 @@ yarn add b4n1-web
 <tr><td>macOS Intel</td><td><code>b4n1web-macos-x64</code></td><td>✅</td><td>✅</td><td>✅</td><td>✅</td></tr>
 <tr><td>macOS Apple Silicon</td><td><code>b4n1web-macos-arm64</code></td><td>✅</td><td>✅</td><td>✅</td><td>✅</td></tr>
 <tr><td>Windows x86_64</td><td><code>b4n1web-windows-amd64.exe</code></td><td>✅</td><td>✅</td><td>✅</td><td>✅</td></tr>
+<tr><td>Windows x86</td><td><code>b4n1web-windows-ia32.exe</code></td><td>✅</td><td>✅</td><td>✅</td><td>✅</td></tr>
 </tbody>
 </table>
 </div>
@@ -424,7 +431,6 @@ yarn add b4n1-web
 <li>macOS Intel ✅</li>
 <li>macOS Apple Silicon ✅</li>
 <li>Windows x86_64 ✅</li>
-<li>Windows ARM64 ✅</li>
 </ul>
 <p>The first Render mode call downloads Chromium (~160MB) to <code>~/.b4n1web/chromium/</code>. Subsequent calls reuse it.</p>
 <hr>
@@ -1138,14 +1144,15 @@ public class MyService
 }
 </code></pre>
 <h2 id="platform-compatibility-1"><a class="header" href="#platform-compatibility-1">Platform Compatibility</a></h2>
-<p>The NuGet package bundles binaries for all 6 platforms:</p>
+<p>The NuGet package is a thin wrapper: on first use it downloads the precompiled engine for your platform from the GitHub release and verifies it against <code>SHA256SUMS</code>. Published builds:</p>
 <ul>
 <li>Linux x86_64</li>
 <li>Linux ARM64</li>
+<li>Linux x86</li>
 <li>macOS x86_64</li>
 <li>macOS ARM64</li>
 <li>Windows x86_64</li>
-<li>Windows ARM64</li>
+<li>Windows x86</li>
 </ul>
 <p>The correct binary is selected automatically at runtime.</p>
 <h2 id="async-disposable"><a class="header" href="#async-disposable">Async Disposable</a></h2>
@@ -1172,13 +1179,15 @@ var page = browser.Goto("https://example.com");
 <pre><code class="language-xml">&lt;dependency&gt;
     &lt;groupId&gt;com.b4n1&lt;/groupId&gt;
     &lt;artifactId&gt;b4n1-web&lt;/artifactId&gt;
-    &lt;version&gt;0.9.5&lt;/version&gt;
+    &lt;version&gt;0.16.0&lt;/version&gt;
 &lt;/dependency&gt;
 </code></pre>
 <h3 id="gradle-1"><a class="header" href="#gradle-1">Gradle</a></h3>
-<pre><code class="language-groovy">implementation 'com.b4n1:b4n1-web:0.9.5'
+<pre><code class="language-groovy">implementation 'com.b4n1:b4n1-web:0.16.0'
 </code></pre>
 <p>Requires: Java 11+</p>
+<p>Maven Central currently serves 0.16.0; the current release 0.16.10 is pending
+publication there (the other registries serve 0.16.10).</p>
 <h2 id="basic-usage-3"><a class="header" href="#basic-usage-3">Basic Usage</a></h2>
 <pre><code class="language-java">import com.b4n1.AgentBrowser;
 import com.b4n1.Page;
@@ -1375,11 +1384,11 @@ try (AgentBrowser browser = new AgentBrowser()) {
 } // browser.close() called automatically
 </code></pre>
 <h2 id="maven-packaging"><a class="header" href="#maven-packaging">Maven Packaging</a></h2>
-<p>The SDK is published as a single JAR with all native binaries included. No additional dependencies needed.</p>
+<p>The SDK is published as a single JAR with no additional dependencies. On first use it downloads the precompiled engine for your platform from the GitHub release and verifies it against <code>SHA256SUMS</code>.</p>
 <pre><code class="language-xml">&lt;dependency&gt;
     &lt;groupId&gt;com.b4n1&lt;/groupId&gt;
     &lt;artifactId&gt;b4n1-web&lt;/artifactId&gt;
-    &lt;version&gt;0.9.5&lt;/version&gt;
+    &lt;version&gt;0.16.0&lt;/version&gt;
 &lt;/dependency&gt;
 </code></pre>
 <h2 id="testing"><a class="header" href="#testing">Testing</a></h2>
@@ -1500,7 +1509,7 @@ b4n1web goto https://example.com --output page.md
 <p>Start MCP server for AI agents.</p>
 <pre><code class="language-bash">b4n1web mcp
 </code></pre>
-<p>This starts a Model Context Protocol server on stdio with 33 tools.</p>
+<p>This starts a Model Context Protocol server on stdio with 35 tools.</p>
 <hr>
 <h3 id="b4n1web-daemon"><a class="header" href="#b4n1web-daemon"><code>b4n1web daemon</code></a></h3>
 <p>Start background daemon.</p>
@@ -1611,7 +1620,7 @@ b4n1web mcp
   }
 }
 </code></pre>
-<h2 id="available-tools-33"><a class="header" href="#available-tools-33">Available Tools (33)</a></h2>
+<h2 id="available-tools-35"><a class="header" href="#available-tools-35">Available Tools (35)</a></h2>
 <h3 id="navigation"><a class="header" href="#navigation">Navigation</a></h3>
 <div class="table-wrapper">
 <table>
@@ -1636,6 +1645,8 @@ b4n1web mcp
 <tr><td><code>evaluate</code></td><td>Execute JavaScript</td></tr>
 <tr><td><code>screenshot</code></td><td>Take screenshot</td></tr>
 <tr><td><code>pdf</code></td><td>Generate PDF</td></tr>
+<tr><td><code>get_links</code></td><td>Get all links from the last goto page</td></tr>
+<tr><td><code>get_links_from_page</code></td><td>Fetch a URL and return all its links</td></tr>
 <tr><td><code>get_cookies</code></td><td>Get all cookies</td></tr>
 <tr><td><code>clear_cookies</code></td><td>Clear all cookies</td></tr>
 </tbody>
@@ -1848,10 +1859,10 @@ export HTTPS_PROXY=http://proxy:8080
 <pre><code class="language-bash"># Reinstall SDK (gets latest binary)
 pip install --upgrade b4n1-web
 npm install b4n1-web@latest
-dotnet add package B4n1Web --version 0.9.5
+dotnet add package B4n1Web --version 0.16.10
 </code></pre>
 <p>Or update binary manually:</p>
-<pre><code class="language-bash">curl -sL https://b4n1.com/install | bash
+<pre><code class="language-bash">curl -sL https://raw.githubusercontent.com/B4N1-com/b4n1-web/master/scripts/install.sh | bash
 </code></pre>
 <h2 id="architecture-mismatch-1"><a class="header" href="#architecture-mismatch-1">Architecture Mismatch</a></h2>
 <p><strong>Error:</strong> Binary runs but crashes immediately</p>
@@ -2199,7 +2210,7 @@ engineering notes that belong to the team. This chapter does not repeat it.</p>
 
         <script src="clipboard-1626706a.min.js"></script>
         <script src="highlight-abc7f01d.js"></script>
-        <script src="book-c22b7243.js"></script>
+        <script src="book-609e4cb8.js"></script>
 
         <!-- Custom JS scripts -->
 

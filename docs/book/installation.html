@@ -15,8 +15,8 @@
         <link rel="icon" href="favicon-de23e50b.svg">
         <link rel="shortcut icon" href="favicon-8114d1fc.png">
         <link rel="stylesheet" href="css/variables-8adf115d.css">
-        <link rel="stylesheet" href="css/general-0392ca55.css">
-        <link rel="stylesheet" href="css/chrome-fc474251.css">
+        <link rel="stylesheet" href="css/general-e96d0476.css">
+        <link rel="stylesheet" href="css/chrome-d279d366.css">
         <link rel="stylesheet" href="css/print-9e4910d8.css" media="print">
 
         <!-- Fonts -->
@@ -35,7 +35,7 @@
             const path_to_root = "";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "searchindex-7d5d938b.js";
+            window.path_to_searchindex_js = "searchindex-e8b2ebe3.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="toc-75188683.js"></script>
@@ -209,7 +209,7 @@ sudo mv b4n1web-* /usr/local/bin/b4n1web
 </code></pre>
 <h3 id="verify-installation"><a class="header" href="#verify-installation">Verify Installation</a></h3>
 <pre><code class="language-bash">b4n1web --version
-# b4n1web 0.9.5
+# b4n1web 0.16.7
 </code></pre>
 <hr>
 <h2 id="python-sdk"><a class="header" href="#python-sdk">Python SDK</a></h2>
@@ -220,7 +220,7 @@ pip install b4n1-web
 uv pip install b4n1-web
 </code></pre>
 <p>Requires: Python 3.8+</p>
-<p>The wheel includes binaries for all 6 platforms.</p>
+<p>The wrapper downloads the precompiled engine for your platform from the GitHub release on first use and verifies it against <code>SHA256SUMS</code>.</p>
 <hr>
 <h2 id="javascripttypescript-sdk"><a class="header" href="#javascripttypescript-sdk">JavaScript/TypeScript SDK</a></h2>
 <pre><code class="language-bash"># npm
@@ -233,30 +233,30 @@ pnpm add b4n1-web
 yarn add b4n1-web
 </code></pre>
 <p>Requires: Node.js 18+</p>
-<p>The package includes binaries for all 6 platforms.</p>
+<p>The wrapper downloads the precompiled engine for your platform from the GitHub release on first use and verifies it against <code>SHA256SUMS</code>.</p>
 <hr>
 <h2 id="java-sdk"><a class="header" href="#java-sdk">Java SDK</a></h2>
 <h3 id="maven"><a class="header" href="#maven">Maven</a></h3>
 <pre><code class="language-xml">&lt;dependency&gt;
     &lt;groupId&gt;com.b4n1&lt;/groupId&gt;
     &lt;artifactId&gt;b4n1-web&lt;/artifactId&gt;
-    &lt;version&gt;0.9.5&lt;/version&gt;
+    &lt;version&gt;0.16.0&lt;/version&gt;
 &lt;/dependency&gt;
 </code></pre>
 <h3 id="gradle"><a class="header" href="#gradle">Gradle</a></h3>
-<pre><code class="language-groovy">implementation 'com.b4n1:b4n1-web:0.9.5'
+<pre><code class="language-groovy">implementation 'com.b4n1:b4n1-web:0.16.0'
 </code></pre>
-<p>Requires: Java 11+</p>
-<p>The JAR includes native binaries for all 6 platforms.</p>
+<p>Requires: Java 11+ (Maven Central currently serves 0.16.0; 0.16.10 is pending there)</p>
+<p>The JAR contains the wrapper; it downloads the precompiled engine for your platform from the GitHub release on first use and verifies it against <code>SHA256SUMS</code>.</p>
 <hr>
 <h2 id="c-net-sdk"><a class="header" href="#c-net-sdk">C# .NET SDK</a></h2>
 <pre><code class="language-bash">dotnet add package B4n1Web
 </code></pre>
 <p>Requires: .NET 6.0+</p>
-<p>The NuGet package includes native binaries for all 6 platforms.</p>
+<p>The NuGet package contains the wrapper; it downloads the precompiled engine for your platform from the GitHub release on first use and verifies it against <code>SHA256SUMS</code>.</p>
 <hr>
 <h2 id="platform-compatibility"><a class="header" href="#platform-compatibility">Platform Compatibility</a></h2>
-<p>All SDKs bundle binaries for these 6 platforms:</p>
+<p>Every SDK downloads the precompiled engine from the GitHub release; these 7 platforms have a build:</p>
 <div class="table-wrapper">
 <table>
 <thead>
@@ -269,6 +269,7 @@ yarn add b4n1-web
 <tr><td>macOS Intel</td><td><code>b4n1web-macos-x64</code></td><td>✅</td><td>✅</td><td>✅</td><td>✅</td></tr>
 <tr><td>macOS Apple Silicon</td><td><code>b4n1web-macos-arm64</code></td><td>✅</td><td>✅</td><td>✅</td><td>✅</td></tr>
 <tr><td>Windows x86_64</td><td><code>b4n1web-windows-amd64.exe</code></td><td>✅</td><td>✅</td><td>✅</td><td>✅</td></tr>
+<tr><td>Windows x86</td><td><code>b4n1web-windows-ia32.exe</code></td><td>✅</td><td>✅</td><td>✅</td><td>✅</td></tr>
 </tbody>
 </table>
 </div>
@@ -282,7 +283,6 @@ yarn add b4n1-web
 <li>macOS Intel ✅</li>
 <li>macOS Apple Silicon ✅</li>
 <li>Windows x86_64 ✅</li>
-<li>Windows ARM64 ✅</li>
 </ul>
 <p>The first Render mode call downloads Chromium (~160MB) to <code>~/.b4n1web/chromium/</code>. Subsequent calls reuse it.</p>
 <hr>
@@ -350,7 +350,7 @@ echo 'export PATH="$HOME/.local/bin:$PATH"' &gt;&gt; ~/.bashrc
 
         <script src="clipboard-1626706a.min.js"></script>
         <script src="highlight-abc7f01d.js"></script>
-        <script src="book-c22b7243.js"></script>
+        <script src="book-609e4cb8.js"></script>
 
         <!-- Custom JS scripts -->
 

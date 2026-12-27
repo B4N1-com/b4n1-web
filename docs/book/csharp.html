@@ -15,8 +15,8 @@
         <link rel="icon" href="favicon-de23e50b.svg">
         <link rel="shortcut icon" href="favicon-8114d1fc.png">
         <link rel="stylesheet" href="css/variables-8adf115d.css">
-        <link rel="stylesheet" href="css/general-0392ca55.css">
-        <link rel="stylesheet" href="css/chrome-fc474251.css">
+        <link rel="stylesheet" href="css/general-e96d0476.css">
+        <link rel="stylesheet" href="css/chrome-d279d366.css">
         <link rel="stylesheet" href="css/print-9e4910d8.css" media="print">
 
         <!-- Fonts -->
@@ -35,7 +35,7 @@
             const path_to_root = "";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "searchindex-7d5d938b.js";
+            window.path_to_searchindex_js = "searchindex-e8b2ebe3.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="toc-75188683.js"></script>
@@ -384,14 +384,15 @@ public class MyService
 }
 </code></pre>
 <h2 id="platform-compatibility"><a class="header" href="#platform-compatibility">Platform Compatibility</a></h2>
-<p>The NuGet package bundles binaries for all 6 platforms:</p>
+<p>The NuGet package is a thin wrapper: on first use it downloads the precompiled engine for your platform from the GitHub release and verifies it against <code>SHA256SUMS</code>. Published builds:</p>
 <ul>
 <li>Linux x86_64</li>
 <li>Linux ARM64</li>
+<li>Linux x86</li>
 <li>macOS x86_64</li>
 <li>macOS ARM64</li>
 <li>Windows x86_64</li>
-<li>Windows ARM64</li>
+<li>Windows x86</li>
 </ul>
 <p>The correct binary is selected automatically at runtime.</p>
 <h2 id="async-disposable"><a class="header" href="#async-disposable">Async Disposable</a></h2>
@@ -459,7 +460,7 @@ var page = browser.Goto("https://example.com");
 
         <script src="clipboard-1626706a.min.js"></script>
         <script src="highlight-abc7f01d.js"></script>
-        <script src="book-c22b7243.js"></script>
+        <script src="book-609e4cb8.js"></script>
 
         <!-- Custom JS scripts -->
 
