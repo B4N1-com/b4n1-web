@@ -43,7 +43,7 @@ This runs on stdio. Configure your AI client to use it:
 }
 ```
 
-## Available Tools (33)
+## Available Tools (35)
 
 ### Navigation
 | Tool | Description |
@@ -59,6 +59,8 @@ This runs on stdio. Configure your AI client to use it:
 | `evaluate` | Execute JavaScript |
 | `screenshot` | Take screenshot |
 | `pdf` | Generate PDF |
+| `get_links` | Get all links from the last goto page |
+| `get_links_from_page` | Fetch a URL and return all its links |
 | `get_cookies` | Get all cookies |
 | `clear_cookies` | Clear all cookies |
 

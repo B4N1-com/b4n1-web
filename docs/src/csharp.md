@@ -247,13 +247,14 @@ public class MyService
 
 ## Platform Compatibility
 
-The NuGet package bundles binaries for all 6 platforms:
+The NuGet package is a thin wrapper: on first use it downloads the precompiled engine for your platform from the GitHub release and verifies it against `SHA256SUMS`. Published builds:
 - Linux x86_64
 - Linux ARM64
+- Linux x86
 - macOS x86_64
 - macOS ARM64
 - Windows x86_64
-- Windows ARM64
+- Windows x86
 
 The correct binary is selected automatically at runtime.
 

@@ -10,17 +10,20 @@ Complete API reference for the Java SDK.
 <dependency>
     <groupId>com.b4n1</groupId>
     <artifactId>b4n1-web</artifactId>
-    <version>0.9.5</version>
+    <version>0.16.0</version>
 </dependency>
 ```
 
 ### Gradle
 
 ```groovy
-implementation 'com.b4n1:b4n1-web:0.9.5'
+implementation 'com.b4n1:b4n1-web:0.16.0'
 ```
 
 Requires: Java 11+
+
+Maven Central currently serves 0.16.0; the current release 0.16.10 is pending
+publication there (the other registries serve 0.16.10).
 
 ## Basic Usage
 
@@ -258,13 +261,13 @@ try (AgentBrowser browser = new AgentBrowser()) {
 
 ## Maven Packaging
 
-The SDK is published as a single JAR with all native binaries included. No additional dependencies needed.
+The SDK is published as a single JAR with no additional dependencies. On first use it downloads the precompiled engine for your platform from the GitHub release and verifies it against `SHA256SUMS`.
 
 ```xml
 <dependency>
     <groupId>com.b4n1</groupId>
     <artifactId>b4n1-web</artifactId>
-    <version>0.9.5</version>
+    <version>0.16.0</version>
 </dependency>
 ```
 

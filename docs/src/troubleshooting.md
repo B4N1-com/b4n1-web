@@ -112,12 +112,12 @@ Update both SDK and binary to same version:
 # Reinstall SDK (gets latest binary)
 pip install --upgrade b4n1-web
 npm install b4n1-web@latest
-dotnet add package B4n1Web --version 0.9.5
+dotnet add package B4n1Web --version 0.16.10
 ```
 
 Or update binary manually:
 ```bash
-curl -sL https://b4n1.com/install | bash
+curl -sL https://raw.githubusercontent.com/B4N1-com/b4n1-web/master/scripts/install.sh | bash
 ```
 
 ## Architecture Mismatch

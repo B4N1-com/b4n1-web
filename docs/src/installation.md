@@ -33,7 +33,7 @@ sudo mv b4n1web-* /usr/local/bin/b4n1web
 
 ```bash
 b4n1web --version
-# b4n1web 0.9.5
+# b4n1web 0.16.7
 ```
 
 ---
@@ -50,7 +50,7 @@ uv pip install b4n1-web
 
 Requires: Python 3.8+
 
-The wheel includes binaries for all 6 platforms.
+The wrapper downloads the precompiled engine for your platform from the GitHub release on first use and verifies it against `SHA256SUMS`.
 
 ---
 
@@ -69,7 +69,7 @@ yarn add b4n1-web
 
 Requires: Node.js 18+
 
-The package includes binaries for all 6 platforms.
+The wrapper downloads the precompiled engine for your platform from the GitHub release on first use and verifies it against `SHA256SUMS`.
 
 ---
 
@@ -81,19 +81,19 @@ The package includes binaries for all 6 platforms.
 <dependency>
     <groupId>com.b4n1</groupId>
     <artifactId>b4n1-web</artifactId>
-    <version>0.9.5</version>
+    <version>0.16.0</version>
 </dependency>
 ```
 
 ### Gradle
 
 ```groovy
-implementation 'com.b4n1:b4n1-web:0.9.5'
+implementation 'com.b4n1:b4n1-web:0.16.0'
 ```
 
-Requires: Java 11+
+Requires: Java 11+ (Maven Central currently serves 0.16.0; 0.16.10 is pending there)
 
-The JAR includes native binaries for all 6 platforms.
+The JAR contains the wrapper; it downloads the precompiled engine for your platform from the GitHub release on first use and verifies it against `SHA256SUMS`.
 
 ---
 
@@ -105,13 +105,13 @@ dotnet add package B4n1Web
 
 Requires: .NET 6.0+
 
-The NuGet package includes native binaries for all 6 platforms.
+The NuGet package contains the wrapper; it downloads the precompiled engine for your platform from the GitHub release on first use and verifies it against `SHA256SUMS`.
 
 ---
 
 ## Platform Compatibility
 
-All SDKs bundle binaries for these 6 platforms:
+Every SDK downloads the precompiled engine from the GitHub release; these 7 platforms have a build:
 
 | Platform | Binary | Python | JS | Java | C# |
 |----------|--------|--------|-----|------|-----|
@@ -121,6 +121,7 @@ All SDKs bundle binaries for these 6 platforms:
 | macOS Intel | `b4n1web-macos-x64` | ✅ | ✅ | ✅ | ✅ |
 | macOS Apple Silicon | `b4n1web-macos-arm64` | ✅ | ✅ | ✅ | ✅ |
 | Windows x86_64 | `b4n1web-windows-amd64.exe` | ✅ | ✅ | ✅ | ✅ |
+| Windows x86 | `b4n1web-windows-ia32.exe` | ✅ | ✅ | ✅ | ✅ |
 
 ---
 
@@ -134,7 +135,6 @@ Supported platforms for Chromium:
 - macOS Intel ✅
 - macOS Apple Silicon ✅
 - Windows x86_64 ✅
-- Windows ARM64 ✅
 
 The first Render mode call downloads Chromium (~160MB) to `~/.b4n1web/chromium/`. Subsequent calls reuse it.
 

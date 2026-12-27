@@ -155,7 +155,7 @@ Start MCP server for AI agents.
 b4n1web mcp
 ```
 
-This starts a Model Context Protocol server on stdio with 33 tools.
+This starts a Model Context Protocol server on stdio with 35 tools.
 
 ---
 

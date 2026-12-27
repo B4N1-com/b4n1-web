@@ -39,8 +39,9 @@ npm install b4n1-web
 # <dependency>
 #   <groupId>com.b4n1</groupId>
 #   <artifactId>b4n1-web</artifactId>
-#   <version>0.9.5</version>
+#   <version>0.16.0</version>
 # </dependency>
+# Latest on Maven Central: 0.16.0 (0.16.10 pending publication there)
 
 # C# .NET
 dotnet add package B4n1Web
@@ -125,14 +126,20 @@ browser.close();
 
 ## SDK Matrix
 
-| Language | Package | Version | Binary Bundled |
-|----------|---------|---------|----------------|
-| Python | `b4n1-web` | 0.9.5 | ✅ All platforms |
-| JavaScript/TypeScript | `b4n1-web` | 0.9.5 | ✅ All platforms |
-| Java (Maven) | `com.b4n1:b4n1-web` | 0.9.5 | ✅ All platforms |
-| C# .NET (NuGet) | `B4n1Web` | 0.9.5 | ✅ All platforms |
+| Language | Package | Version | Engine |
+|----------|---------|---------|--------|
+| Python | `b4n1-web` | 0.16.10 | Downloaded from the GitHub release on first use |
+| JavaScript/TypeScript | `b4n1-web` | 0.16.10 | Downloaded from the GitHub release on first use |
+| Java (Maven) | `com.b4n1:b4n1-web` | 0.16.10 | Downloaded from the GitHub release on first use |
+| C# .NET (NuGet) | `B4n1Web` | 0.16.10 | Downloaded from the GitHub release on first use |
+| Ruby | `b4n1-web` | 0.16.10 | Downloaded from the GitHub release on first use |
+| PHP | `b4n1/b4n1-web` | 0.16.10 | Downloaded from the GitHub release on first use |
+| Go | `b4n1-web/sdks/go` | 0.16.10 | Downloaded from the GitHub release on first use |
 
-**All platforms = linux-amd64, linux-arm64, linux-ia32, macos-x64, macos-arm64, windows-amd64**
+**Engine assets = b4n1web-linux-amd64, b4n1web-linux-arm64, b4n1web-linux-ia32, b4n1web-macos-x64, b4n1web-macos-arm64, b4n1web-windows-amd64.exe, b4n1web-windows-ia32.exe**
+
+On Maven Central the latest published artifact is 0.16.0 (0.16.10 is pending
+there); the other registries serve 0.16.10.
 
 ## Next Steps
 
