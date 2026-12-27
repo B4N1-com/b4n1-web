@@ -42,13 +42,13 @@ Navigate URLs, extract structured content (markdown, links, screenshots), and bu
 
 ## 🖥 Platform Support
 
-6 pre-compiled binaries — works everywhere:
+7 pre-compiled binaries — works everywhere:
 
 | Platform | Architectures | Binary |
 |----------|---------------|--------|
 | **Linux** | x86_64, aarch64, i686 | static (no system libraries) |
 | **macOS** | x86_64, arm64 | one per architecture |
-| **Windows** | x86_64 | native |
+| **Windows** | x86_64, x86 | native |
 
 Windows ARM64 has no local SDK on the build host, so it is not shipped
 (`win-arm64` would need a real Windows ARM toolchain, not a cross guess).
@@ -149,7 +149,6 @@ file transfer, cookies/frames) are their own parity tasks.
 ## Documentation
 
 - [📖 Full documentation](https://B4N1-com.github.io/b4n1-web/book/) — mdBook
-- [Agent Reference](docs/AGENTS.md) — AI agent integration
 - [MCP Tools](https://mcp.so/server/b4n1web/B4N1-com) — MCP registry
 
 ## Links
