@@ -2,11 +2,13 @@
 
 <img src="../b4n1web_presentation.png" alt="B4n1Web" width="100%">
 
-# 🌐 B4n1Web — محرك متصفح وكيل
+# 🌐 B4n1الويب - محرك المتصفح الوكيل
 
-**متصفح خفيف للغاية بدون واجهة لوكيلات الذكاء الاصطناعي.**
+[English](../README.md) · [Español](README.es.md) · [Deutsch](README.de.md) · [Français](README.fr.md) · [Italiano](README.it.md) · [Português (BR)](README.pt-BR.md) · [Русский](README.ru.md) · [العربية](README.ar.md) · [हिन्दी](README.hi.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [中文](README.zh-CN.md)
 
-[![License](https://img.shields.io/badge/license-BUSL--1.1-blue.svg)](LICENSE)
+**متصفح بدون رأس خفيف الوزن للغاية لعملاء الذكاء الاصطناعي.**
+
+[![License](https://img.shields.io/badge/license-BUSL--1.1-blue.svg)](../LICENSE)
 [![PyPI](https://img.shields.io/pypi/v/b4n1-web.svg)](https://pypi.org/project/b4n1-web/)
 [![PyPI downloads](https://img.shields.io/pypi/dm/b4n1-web.svg)](https://pypi.org/project/b4n1-web/)
 [![Pepy downloads](https://img.shields.io/pepy/dt/b4n1-web.svg)](https://pepy.tech/project/b4n1-web)
@@ -18,70 +20,55 @@
 [![Packagist](https://img.shields.io/packagist/v/b4n1/b4n1-web.svg)](https://packagist.org/packages/b4n1/b4n1-web)
 [![Go Reference](https://pkg.go.dev/badge/github.com/B4N1-com/b4n1-web/sdks/go.svg)](https://pkg.go.dev/github.com/B4N1-com/b4n1-web/sdks/go)
 
+> **📖 الدليل كاملاً — [b4n1-com.github.io/b4n1-web](https://b4n1-com.github.io/b4n1-web/)**
 
-ملف واحد · 7 حزم SDK للغات · 35 أداة MCP.
-تصفح الروابط، واستخرج المحتوى المنظم (ماركداون، روابط، لقطات شاشة)، وابنِ سير عمل مستقلاً للوكلاء.
+ثنائي واحد مستقل · 7 لغات SDK · 35 MCP أدوات.
+انتقل عبر عناوين URL، واستخرج المحتوى المنظم (تخفيض السعر، والروابط، ولقطات الشاشة)، وقم ببناء سير عمل الوكيل المستقل.
+
+📖 **التوثيق الكامل**: https://B4N1-com.github.io/b4n1-web/book/
 
 </div>
 
 ---
 
-## 🌍 Languages / Idiomas / 语言
+## 🌍 اللغات / التعابير / 语言
 
-|  |  |  |  |  |  |
+| ​ | ​ | ​ | ​ | ​ | ​ |
 |--|--|--|--|--|--|
-| 🇬🇧 [English](../README.md) | 🇪🇸 [Español](i18n/README.es.md) | 🇫🇷 [Français](i18n/README.fr.md) | 🇩🇪 [Deutsch](i18n/README.de.md) | 🇵🇹 [Português](i18n/README.pt-BR.md) | 🇮🇹 [Italiano](i18n/README.it.md) |
-| 🇨🇳 [简体中文](i18n/README.zh-CN.md) | 🇯🇵 [日本語](i18n/README.ja.md) | 🇰🇷 [한국어](i18n/README.ko.md) | 🇷🇺 [Русский](i18n/README.ru.md) | 🇸🇦 [العربية](i18n/README.ar.md) | 🇮🇳 [हिन्दी](i18n/README.hi.md) |
+| 🇬🇧 [إنجليزي](../README.md) | 🇪🇸 [الإسبانية](README.es.md) | 🇫🇷 [بالفرنسية](README.fr.md) | 🇩🇪 [الألمانية](README.de.md) | 🇵🇹 [البرتغالية](README.pt-BR.md) | 🇮🇹 [الإيطالية](README.it.md) |
+| 🇨🇳 [简体中文](README.zh-CN.md) | 🇯🇵 [日本語](README.ja.md) | 🇰🇷 [한국어](README.ko.md) | 🇷🇺 [Русский](README.ru.md) | 🇸🇦 [العربية](README.ar.md) | 🇮🇳 [هندي](README.hi.md) |
 
 ---
 
-## 🖥 Platform Support
+## 🖥 دعم المنصة
 
-6 pre-compiled binaries — works everywhere:
+7 ثنائيات مجمعة مسبقًا - تعمل في كل مكان:
 
-| Platform | Architectures | Binary |
+| منصة | أبنية | ثنائي |
 |----------|---------------|--------|
-| **Linux** | x86_64, aarch64, i686 | static (no system libraries) |
-| **macOS** | x86_64, arm64 | one per architecture |
-| **Windows** | x86_64 | native |
+| **Linux** | x86_64, aarch64, i686 | ثابت (لا توجد مكتبات النظام) |
+| **macOS** | x86_64, الذراع64 | واحد لكل العمارة |
+| **Windows** | x86_64, x86 | محلي |
 
-## المميزات
+Windows ARM64 ليس لديه محلي SDK على مضيف البناء، لذلك لا يتم شحنه
+(`win-arm64` سوف تحتاج إلى حقيقي Windows سلسلة أدوات ARM، وليس تخمينًا متقاطعًا).
 
-- **35 MCP tools** — دمج وكلاء الذكاء الاصطناعي
-- **Single self-contained binary** ~11MB, no runtime dependencies
-- **7 language SDKs** (Python, JavaScript/TypeScript, Java, C#, Ruby, PHP, Go) with binary downloaded from the GitHub release
-- **Fully static** — works on any Linux, no system libraries required
-- **Three modes**: Light (instant), JS (scripts), Render (Chromium)
-- **Security shield**: domain filtering, safe browsing
-- **Network interception**: block resources, mock responses
-- **MCP Server**: stdio transport, no port needed
-- **استخراج الروابط**: أدوات get_links في MCP مع getLinks() في كل SDK (جلب مباشر دون نسخة متصفح)
-- **الخيار --licenses**: يطبع الترخيص المضمّن وإشعارات الأطراف الثالثة، دون مفتاح
-
-## أوضاع المتصفح
-
-| الوضع | الوصف | الذاكرة | الإقلاع |
-|------|-------------|-----|---------|
-| Light | جلب HTTP + تحليل HTML | ~15MB | Instant |
-| JS | Light + استخراج JavaScript | ~15MB | Instant |
-| Render | Chromium كامل + لقطات شاشة | ~100MB | ~2s |
-
-## البداية السريعة
-
-ثبّت الملف أو استخدم مدير الحزم المفضل لديك:
+## ثَبَّتَ
 
 ```bash
-# الملف الثنائي (Linux، macOS، Windows — بدون تبعيات)
+# Install the binary
 curl -sL https://raw.githubusercontent.com/B4N1-com/b4n1-web/master/scripts/install.sh | bash
 
-# أو عبر مديري الحزم
+# Or use your preferred package manager
 pip install b4n1-web
 npm install b4n1-web
 dotnet add package B4n1Web
-# Java: أضف التبعية من Maven Central
+gem install b4n1-web
+composer require b4n1/b4n1-web
+go get github.com/B4N1-com/b4n1-web/sdks/go
 ```
 
-الاستخدام الأساسي:
+## بداية سريعة
 
 ```python
 from b4n1web import AgentBrowser
@@ -92,38 +79,93 @@ print(page.markdown)
 browser.close()
 ```
 
-### خادم MCP
+### MCP الخادم
 
 ```bash
-# وضع stdio (افتراضي)
+# stdio mode (default)
 b4n1web mcp
 npx b4n1-web mcp
 uvx b4n1-web mcp
 ```
 
-## مصفوفة حزم SDK
+## SDK مصفوفة
 
-| اللغة | Package | Version | الملف الثنائي |
+| لغة | طَرد | إصدار | ثنائي |
 |----------|---------|---------|--------|
-| Python | `b4n1-web` | 0.16.10 | Resolver (GitHub release / env / system / PATH) |
-| JavaScript/TypeScript | `b4n1-web` | 0.16.10 | Resolver (GitHub release / env / system / PATH) |
-| Java | `com.b4n1:b4n1-web` | 0.16.10 | Resolver (GitHub release / env / system / PATH) |
-| C# (.NET) | `B4n1Web` | 0.16.10 | Resolver (GitHub release / env / system / PATH) |
+| Python | `b4n1-web` | 0.16.10 | المحلل (GitHub الإصدار / البيئة / النظام / المسار) |
+| TypeScript/JavaScript | `b4n1-web` | 0.16.10 | المحلل (GitHub الإصدار / البيئة / النظام / المسار) |
+| Java | `com.b4n1:b4n1-web` | 0.16.10 | المحلل (GitHub الإصدار / البيئة / النظام / المسار) |
+| C# (.NET) | `B4n1Web` | 0.16.10 | المحلل (GitHub الإصدار / البيئة / النظام / المسار) |
+| Ruby | `b4n1-web` | 0.16.10 | المحلل (البيئة/النظام/المسار) |
+| PHP | `b4n1/b4n1-web` | 0.16.10 | المحلل (البيئة/النظام/المسار) |
+| Go | `b4n1-web/sdks/go` | 0.16.10 | المحلل (البيئة/النظام/المسار) |
+
+### تكافؤ القدرة
+
+كل طريقة لكل SDK يتم اختبار التعرض (انظر التغطية). السطح يختلف ب
+تصميم: Python بالإضافة إلى السفن كاملة MCP عميل (`b4n1web.mcp`)، هكذا
+يغطي سطح الأداة بالكامل؛ شبيبة/Go/Ruby/Java/PHP/C# التفاف CLI ثنائي
+(التدفقات الأساسية). يتم قياس الخلايا أدناه مقابل كل منها SDKالمصدر الفعلي
+(b4n1-web 0.16.10)، غير طموح: التقريب الصريح - `✓` مُنفّذ ·
+`·` لم ينفذ · `mcp` متاح من خلال المجمعة MCP الخادم.
+
+| القدرة | Python | شبيبة/TS | Go | Ruby | Java | PHP | C# |
+|---|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
+| انتقل إلى (light / js / render) + لقطة شاشة للصفحة | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| انتظر (`--wait-for` / الانتظار للمحدد) | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| انقر / اكتب نصًا | ✓ | ✓ | ✓ | ✓ | · | · | · |
+| الروابط (الصفحة) + البحث عن الروابط حسب النص | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| getLinks (المتصفح) / جلب لقطة واحدة | mcp | ✓ | ✓ | · | · | · | · |
+| تقييم (تنفيذ JS) | ✓ | · | · | · | ✓ | ✓ | ✓ |
+| منفذ العرض / وكيل المستخدم / جهاز المحاكاة | ✓ | ✓ | · | · | · | · | · |
+| تحميل / تنزيل / إطارات / ملفات تعريف الارتباط | ✓ | · | · | · | · | · | · |
+| استعلام الإصدار الثنائي (الحزمة == SDK) | ✓ | ✓ | ✓ | ✓ | · | · | · |
+
+التكافؤ الكامل = واحد SDK العميل لكل MCP (شبيبة/CS/Java) - يتم تعقبها كمهام؛
+ال Ruby/PHP/Go فجوات التفاعل (النقر/الكتابة، محاكاة الجهاز،
+نقل الملفات، ملفات تعريف الارتباط/الإطارات) هي مهام التكافؤ الخاصة بهم.
+
+## أوضاع المتصفح
+
+| وضع | وصف | كبش | بدء |
+|------|-------------|-----|---------|
+| ضوء | HTTP جلب + تحليل HTML | ~15 ميغابايت | فوري |
+| شبيبة | ضوء + JavaScript اِستِخلاص | ~15 ميغابايت | فوري |
+| يجعل | ممتلىء Chromium + لقطات | ~100 ميجابايت | ~ 2 ثانية |
+
+## سمات
+
+- **35 MCP الأدوات ** لتكامل وكيل الذكاء الاصطناعي
+- **حزم تطوير البرامج (SDK) المكونة من 7 لغات** (Python, TypeScript/JavaScript, Ruby, Go, Java, PHP, C#)
+- **ثنائي قائم بذاته** ~12 ميجابايت، بدون تبعيات
+- **ثابت بالكامل** — يعمل على أي جهاز Linuxلا توجد مكتبات النظام المطلوبة
+- **ثلاثة أوضاع**: الضوء (الفوري)، JS (البرامج النصية)، العرض (Chromium)
+- **الدرع الأمني**: تصفية النطاق، والتصفح الآمن
+- **اعتراض الشبكة**: حظر الموارد والاستجابات الوهمية
+- **MCP الخادم**: نقل stdio، لا حاجة إلى منفذ
+- **استخراج الارتباط**: get_links SDK أدوات + getLinks () في كل MCP (جلب لقطة واحدة بدون مثيل متصفح)
+- **--علامة التراخيص**: لطباعة الترخيص المجمع + إشعارات الطرف الثالث، دون الحاجة إلى مفتاح
 
 ## التوثيق
 
-- [📖 التوثيق الكامل](https://B4N1-com.github.io/b4n1-web/book/) — mdBook
-- [أدوات MCP](https://mcp.so/server/b4n1web/B4N1-com) — MCP registry
+- [📖 التوثيق الكامل](https://B4N1-com.github.io/b4n1-web/book/) - مدبوك
+- [MCP أدوات](https://mcp.so/server/b4n1web/B4N1-com) — MCP التسجيل
 
-## Links
+## روابط
 
-- Website: https://b4n1.com
+- موقع إلكتروني: https://b4n1.com
 - GitHub: https://github.com/B4N1-com/b4n1-web
 - PyPI: https://pypi.org/project/b4n1-web
 - npm: https://www.npmjs.com/package/b4n1-web
 - NuGet: https://www.nuget.org/packages/B4n1Web
-- Maven Central: https://central.sonatype.com/artifact/com.b4n1/b4n1-web
+- Maven المركزية: https://central.sonatype.com/artifact/com.b4n1/b4n1-web
 
-## License
+## الترخيص والشروط التجارية
 
-Business Source License 1.1 (BUSL-1.1)
+- **شفرة المصدر الأصلية**: ملكية خاصة ومصدر مغلق بنسبة 100% (**جميع الحقوق محفوظة** بواسطة Bani Montoya).
+- **الثنائيات & SDK الأدوات**: متوفرة بموجب ترخيص **Business Source 1.1 (BUSL-1.1)**.
+  - **الطبقة المجانية**: مجانية 100% للتطوير والتقييم والاختبار والمشاريع الشخصية والشركات الناشئة بإجمالي إيرادات سنوية **< 100000 دولار أمريكي**.
+  - **ترخيص B2B للمؤسسات الإلزامي**: مطلوب للوكالات الحكومية ومشاريع المناقصات العامة والمؤسسات التي يبلغ إجمالي إيراداتها السنوية **>= 100000 دولار أمريكي**.
+
+للاستفسارات المتعلقة بترخيص Enterprise B2B، تفضل بزيارة https://b4n1.com/licensing أو البريد الإلكتروني `b4n1@b4n1.com`.
+
