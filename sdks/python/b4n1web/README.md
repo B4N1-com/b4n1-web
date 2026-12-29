@@ -108,8 +108,8 @@ except BinaryNotFoundError:
 
 ## Version
 
-SDK version: **0.14.0**
-Bundled binary version: **0.14.0**
+SDK version: **0.16.10**
+Engine version: **0.16.7** (release asset, not bundled)
 
 ## Links
 

@@ -140,7 +140,7 @@ spawn(bin, ['mcp'], { stdio: 'inherit' });
 ## Version
 
 SDK version: **0.16.10**
-Bundled binary version: **0.16.10**
+Engine version: **0.16.7** (release asset, not bundled)
 
 ## Links
 
